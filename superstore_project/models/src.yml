@@ -1,0 +1,7 @@
+version: 2
+sources:
+  - name: superstore
+    database: sales-analytics-project-476705
+    schema: sales_analytics
+    tables:
+      - name: raw_superstore

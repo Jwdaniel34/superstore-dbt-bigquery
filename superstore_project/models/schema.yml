@@ -1,0 +1,84 @@
+version: 2
+
+sources:
+  - name: superstore
+    tables:
+      - name: raw_superstore_main
+        tests:
+          - unique:
+              column_name: Order_ID
+          - not_null:
+              column_name: Order_ID
+          - not_null:
+              column_name: Sales
+          - not_null:
+              column_name: Profit
+
+models:
+  - name: raw_superstore
+    description: "Raw Superstore data loaded from BigQuery"
+    columns:
+      - name: "Order ID"
+        description: "Unique Order ID for each customer"
+        tests:
+          - unique
+          - not_null
+      - name: "Sales"
+        description: "Sales amount for the order"
+        tests:
+          - not_null
+      - name: "Profit"
+        description: "Profit made on the order"
+        tests:
+          - not_null
+      - name: "Category"
+        description: "Product category"
+        tests:
+          - not_null
+      - name: "Sub-Category"
+        description: "Product sub-category"
+        tests:
+          - not_null
+
+  - name: superstore_sales_by_category
+    description: "Aggregated sales and profit by category and sub-category"
+    columns:
+      - name: total_sales
+        tests:
+          - not_null
+      - name: total_profit
+        tests:
+          - not_null
+      - name: num_orders
+        tests:
+          - not_null
+
+  - name: top_products
+    description: "Top-selling products by sales and profit"
+    columns:
+      - name: total_sales
+        tests:
+          - not_null
+      - name: total_profit
+        tests:
+          - not_null
+
+  - name: shipping_analysis
+    description: "Shipping analysis with delivery times and sales"
+    columns:
+      - name: avg_delivery_days
+        tests:
+          - not_null
+      - name: total_sales
+        tests:
+          - not_null
+
+  - name: customer_segments
+    description: "Aggregated metrics by customer segments and region"
+    columns:
+      - name: total_sales
+        tests:
+          - not_null
+      - name: total_profit
+        tests:
+          - not_null
